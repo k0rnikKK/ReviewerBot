@@ -1275,7 +1275,11 @@ async def on_message(message):
 # Replace the token below with your actual token if you did not set an environment variable.
 # For deployment, it's best to use os.environ['DISCORD_TOKEN']
 try:
-    TOKEN = os.environ.get('MTQ0NTU2MDE1ODUzMjE0MTE3OA.GLNsOU.wMN-ot6524LNsyDdAAUV-2Sy_wCsWhXTQCA6Cw')
-    bot.run(TOKEN)
+    # Load the token from the DISCORD_TOKEN environment variable
+    TOKEN = os.environ.get('DISCORD_TOKEN')
+    if TOKEN:
+        bot.run(TOKEN)
+    else:
+        print("FATAL ERROR: DISCORD_TOKEN environment variable is not set. Cannot run bot.")
 except Exception as e:
-    print(f"Error loading token: {e}")
+    print(f"An error occurred while running the bot: {e}")
